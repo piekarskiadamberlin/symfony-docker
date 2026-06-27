@@ -1,0 +1,33 @@
+### Ignore system files ###
+.idea/                   # PhpStorm project files
+.vscode/                 # VS Code settings
+*.iml                    # IntelliJ-based IDE files
+.DS_Store                # macOS Finder metadata
+Thumbs.db                # Windows thumbnail cache
+
+### Ignore dependencies ###
+/vendor/                 # Composer dependencies
+/node_modules/           # NPM dependencies
+
+### Ignore logs and cache ###
+/var/cache/
+/var/log/
+/var/sessions/
+
+### Ignore environment and configuration ###
+/.env                    # Main environment file
+/.env.local              # Local environment overrides
+/.env.*.local            # Specific environment overrides
+/.phpunit.result.cache   # PHPUnit cache
+
+### Ignore build and IDE files ###
+/public/build/           # Webpack Encore build output
+/public/bundles/         # Symfony asset bundles
+/coverage/               # Code coverage reports
+
+### Ignore database ###
+/data.sqlite             # SQLite database file
+/data.sqlite-journal     # SQLite journal file
+/volumes/
+/imports/
+/.data/

@@ -1,0 +1,58 @@
+services:
+  php-partly:
+    container_name: php-partly
+    image: php_82-php-symfony-82
+    working_dir: /var/www/symfony/public
+    volumes:
+      - ./app:/var/www/symfony:rw
+      - ./volumes/vendor:/var/www/symfony/vendor:rw
+      - ./volumes/var:/var/www/symfony/var:rw
+      - ./.logs/php:/var/log/php
+      - ./.logs/php:/var/www/symfony/var/log
+    environment:
+      - SYMFONY_ENV=dev
+      - DEBUG="1"
+      - PHP_DISPLAY_ERRORS="1"
+      - PHP_POST_MAX_SIZE="100M"
+      - PHP_UPLOAD_MAX_FILESIZE="100M"
+      - PHP_SESSION_COOKIE_HTTPONLY="1"
+    depends_on:
+      - db-partly
+    networks:
+      - partly_network
+  nginx-partly:
+    image: nginx:alpine
+    container_name: nginx_partly
+    ports:
+      - "9095:80"
+    volumes:
+      - ./docker/nginx/conf_api.d:/etc/nginx/conf.d
+      - ./.logs/nginx:/var/log/nginx
+    depends_on:
+      - php-partly
+    networks:
+      - partly_network
+  db-partly:
+    image: postgres:17-alpine
+    container_name: database_partly
+    restart: always
+    environment:
+      POSTGRES_USER: partly
+      POSTGRES_PASSWORD: partly
+      POSTGRES_DB: partly
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./.data/database:/var/lib/postgresql/data
+      - ./.logs/database:/var/log/postgresql
+    command: ["postgres", "-c", "max_connections=250"]
+    networks:
+      - partly_network
+volumes:
+  .data:
+  logs:
+
+
+networks:
+  partly_network:
+    driver: bridge
