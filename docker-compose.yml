@@ -1,16 +1,17 @@
 services:
-  php-billy:
+  php:
     build:
       context: docker/php/
-    container_name: ${PHP_CONTAINER_NAME}
+    container_name: ${COMPOSE_PROJECT_NAME}_${PHP_CONTAINER_NAME}
     working_dir: ${APP_PATH_CONTAINER}
     volumes:
       - ${APP_PATH_HOST}:${APP_PATH_CONTAINER}:rw
-      - ${VOLUMES_PATH_HOST}/vendor:${APP_PATH_CONTAINER}/vendor:rw
-      - ${VOLUMES_PATH_HOST}/var:${APP_PATH_CONTAINER}/var:rw
+      - vendor_data:${APP_PATH_CONTAINER}/vendor:rw
+      - var_data:${APP_PATH_CONTAINER}/var:rw
       - ${LOGS_PATH_HOST}/php:/var/log/php
       - ${LOGS_PATH_HOST}/php:${APP_PATH_CONTAINER}/var/log
     environment:
+      - GIT_REPO=${GIT_REPO:-}
       - SYMFONY_ENV=${SYMFONY_ENV}
       - DEBUG=${DEBUG}
       - PHP_DISPLAY_ERRORS=${PHP_DISPLAY_ERRORS}
@@ -19,27 +20,27 @@ services:
       - PHP_SESSION_COOKIE_HTTPONLY=${PHP_SESSION_COOKIE_HTTPONLY}
       - COMPOSER_ALLOW_SUPERUSER=1
     depends_on:
-      - db-billy
+      - db
     networks:
-      - billy_network
-  nginx-billy:
+      - app_network
+  nginx:
     image: nginx:alpine
-    container_name: ${NGINX_CONTAINER_NAME}
+    container_name: ${COMPOSE_PROJECT_NAME}_${NGINX_CONTAINER_NAME}
     ports:
       - "${NGINX_PORT}:80"
     volumes:
       - ./docker/nginx/conf_api.d:/etc/nginx/conf.d
       - ${APP_PATH_HOST}:${APP_PATH_CONTAINER}:rw
-      - ${VOLUMES_PATH_HOST}/vendor:${APP_PATH_CONTAINER}/vendor:rw
-      - ${VOLUMES_PATH_HOST}/var:${APP_PATH_CONTAINER}/var:rw
+      - vendor_data:${APP_PATH_CONTAINER}/vendor:rw
+      - var_data:${APP_PATH_CONTAINER}/var:rw
       - ${LOGS_PATH_HOST}/nginx:/var/log/nginx
     depends_on:
-      - php-billy
+      - php
     networks:
-      - billy_network
-  db-billy:
+      - app_network
+  db:
     image: ${DB_IMAGE}
-    container_name: ${DB_CONTAINER_NAME}
+    container_name: ${COMPOSE_PROJECT_NAME}_${DB_CONTAINER_NAME}
     restart: always
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -48,19 +49,19 @@ services:
     ports:
       - "${DB_PORT}:5432"
     volumes:
-      - ${DATA_PATH_HOST}/database:/var/lib/postgresql/data
+      - db_data:/var/lib/postgresql/data
       - ${LOGS_PATH_HOST}/database:/var/log/postgresql
       - ${IMPORTS_PATH_HOST}:/var/data
     command: postgres -c max_connections=500
     networks:
-      - billy_network
+      - app_network
 
 volumes:
-  .data:
-  logs:
-
+  db_data:
+  vendor_data:
+  var_data:
 
 networks:
-  billy_network:
+  app_network:
     name: ${NETWORK_NAME}
     driver: bridge

@@ -4,12 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="608fdc3f-fe0b-429a-8969-581677dbf149" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.env.docker" beforeDir="false" />
+    <list default="true" id="608fdc3f-fe0b-429a-8969-581677dbf149" name="Changes" comment="remove app content">
+      <change beforePath="$PROJECT_DIR$/.env.dist" beforeDir="false" afterPath="$PROJECT_DIR$/.env.dist" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.logs/nginx/access.log" beforeDir="false" afterPath="$PROJECT_DIR$/.logs/nginx/access.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.logs/nginx/error.log" beforeDir="false" afterPath="$PROJECT_DIR$/.logs/nginx/error.log" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker/php/entrypoint.sh" beforeDir="false" afterPath="$PROJECT_DIR$/docker/php/entrypoint.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker/php/docker-entrypoint.sh" beforeDir="false" afterPath="$PROJECT_DIR$/docker/php/docker-entrypoint.sh" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,39 +20,51 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="ComposerSettings" synchronizationState="SYNCHRONIZE">
-    <pharConfigPath>$PROJECT_DIR$/composer.json</pharConfigPath>
+    <pharConfigPath>$PROJECT_DIR$/app/composer.json</pharConfigPath>
     <execution />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="10747" />
+    <option name="cachedIndexableFilesCount" value="3221" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;piekarskiadamberlin&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/piekarskiadamberlin/symfony-docker.git&quot;,
+    &quot;accountId&quot;: &quot;ca0735e4-ed2c-4715-bfaa-83d74370b7a3&quot;
+  }
+}</component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0081476464814385" />
-      <entry key="MS500" value="2.5247431920955683" />
-      <entry key="S2" value="9.126074616306255" />
-      <entry key="S5" value="17.358005513723636" />
-      <entry key="S10" value="23.363532833973316" />
-      <entry key="S30" value="29.253582907649125" />
-      <entry key="S60" value="31.04955590854608" />
-      <entry key="M2" value="32.00457959165844" />
-      <entry key="M5" value="32.59686547928169" />
-      <entry key="M10" value="32.798403146736696" />
-      <entry key="M15" value="32.900323828051704" />
-      <entry key="M30" value="35.611518996045476" />
-      <entry key="H1" value="60.64176758125119" />
-      <entry key="H2" value="124.40779051554145" />
-      <entry key="H4" value="200.01181727008975" />
-      <entry key="D1" value="309.57563773291207" />
-      <entry key="W1" value="334.6109304089325" />
+      <entry key="MS100" value="1.0471656858881164" />
+      <entry key="MS500" value="1.8631511625702046" />
+      <entry key="S2" value="3.5477919006960468" />
+      <entry key="S5" value="4.32218769538888" />
+      <entry key="S10" value="4.642424389435243" />
+      <entry key="S30" value="5.160200461662927" />
+      <entry key="S60" value="6.823580929550391" />
+      <entry key="M2" value="9.90702913955014" />
+      <entry key="M5" value="15.570636939205615" />
+      <entry key="M10" value="23.370548298414118" />
+      <entry key="M15" value="28.91303410102567" />
+      <entry key="M30" value="39.13460916112959" />
+      <entry key="H1" value="65.20096692691078" />
+      <entry key="H2" value="128.03355678130674" />
+      <entry key="H4" value="206.17699378905996" />
+      <entry key="D1" value="324.45562558611334" />
+      <entry key="W1" value="352.12730317426156" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -71,23 +86,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9805639730980703" />
-      <entry key="MS500" value="2.5100943416394093" />
-      <entry key="S2" value="9.103615115130257" />
-      <entry key="S5" value="17.33797687468959" />
-      <entry key="S10" value="23.34983107419729" />
-      <entry key="S30" value="29.24787893080749" />
-      <entry key="S60" value="31.046535923166985" />
-      <entry key="M2" value="32.00302537033591" />
-      <entry key="M5" value="32.59623287700126" />
-      <entry key="M10" value="32.79808494781052" />
-      <entry key="M15" value="32.90011028103513" />
-      <entry key="M30" value="35.611391733526915" />
-      <entry key="H1" value="60.641633220100495" />
-      <entry key="H2" value="124.40764418851747" />
-      <entry key="H4" value="200.01169983852586" />
-      <entry key="D1" value="309.5756078270879" />
-      <entry key="W1" value="334.6109258047245" />
+      <entry key="MS100" value="1.0051391411387516" />
+      <entry key="MS500" value="1.8493534857240068" />
+      <entry key="S2" value="3.5410640778733766" />
+      <entry key="S5" value="4.318865581564361" />
+      <entry key="S10" value="4.640631528106276" />
+      <entry key="S30" value="5.159537624884095" />
+      <entry key="S60" value="6.823147380761799" />
+      <entry key="M2" value="9.906712563392478" />
+      <entry key="M5" value="15.570423375498612" />
+      <entry key="M10" value="23.37037108609038" />
+      <entry key="M15" value="28.912881115564783" />
+      <entry key="M30" value="39.13449297501643" />
+      <entry key="H1" value="65.20084208193424" />
+      <entry key="H2" value="128.03341732189077" />
+      <entry key="H4" value="206.17687831721636" />
+      <entry key="D1" value="324.45559515453203" />
+      <entry key="W1" value="352.1272984586454" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -129,6 +144,12 @@
       <recent name="B:\Projects\MyProjects\SymfonyAI" />
     </key>
   </component>
+  <component name="RunManager">
+    <configuration default="true" type="ComposerRunConfigurationType" factoryName="Composer Script">
+      <option name="pathToComposerJson" value="$PROJECT_DIR$/composer.json" />
+      <method v="2" />
+    </configuration>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -145,11 +166,26 @@
       <option name="presentableId" value="Default" />
       <updated>1782556167639</updated>
       <workItem from="1782556168652" duration="1071000" />
-      <workItem from="1782557252760" duration="6916000" />
+      <workItem from="1782557252760" duration="7221000" />
+      <workItem from="1782575006450" duration="756000" />
+      <workItem from="1782582113887" duration="1079000" />
     </task>
+    <task id="LOCAL-00001" summary="remove app content">
+      <option name="closed" value="true" />
+      <created>1782571032455</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1782571032455</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="remove app content" />
+    <option name="LAST_COMMIT_MESSAGE" value="remove app content" />
   </component>
 </project>

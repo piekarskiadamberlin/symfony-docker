@@ -5,28 +5,34 @@ set -e
 APP_DIR="/var/www/symfony"
 
 # Check if the directory is empty or if the 'src' directory is missing
-if [ -z "$(ls -A $APP_DIR)" ] || [ ! -d "$APP_DIR/src" ]; then
-    echo "App directory is empty or 'src' folder is missing. Installing/Restoring Symfony..."
-    
-    # We use temporary directory because 'symfony new' requires the directory to be empty or non-existent
-    # but $APP_DIR is a mount point.
+if [ -z "$(ls -A $APP_DIR)" ]; then
+    echo "App directory is empty. Checking for GIT_REPO..."
+    if [ ! -z "$GIT_REPO" ]; then
+        echo "Cloning $GIT_REPO..."
+        git clone "$GIT_REPO" "$APP_DIR"
+    else
+        echo "No GIT_REPO specified. Installing new Symfony skeleton..."
+        TEMP_DIR="/tmp/symfony_new"
+        mkdir -p $TEMP_DIR
+        composer create-project symfony/skeleton $TEMP_DIR --no-interaction
+        cp -rp $TEMP_DIR/. $APP_DIR/
+        rm -rf $TEMP_DIR
+    fi
+elif [ ! -d "$APP_DIR/src" ] && [ ! -f "$APP_DIR/composer.json" ]; then
+    echo "'src' folder and 'composer.json' are missing. Installing Symfony skeleton..."
     TEMP_DIR="/tmp/symfony_new"
     mkdir -p $TEMP_DIR
-    
-    # Install Symfony (defaulting to web app if not specified, or use --webapp)
-    # Using --no-git to avoid git conflicts with the host
-    # We use composer directly to avoid symfony-cli issues with finding composer
     composer create-project symfony/skeleton $TEMP_DIR --no-interaction
-    
-    # Move files to the app directory
     cp -rp $TEMP_DIR/. $APP_DIR/
-    
-    # Clean up
     rm -rf $TEMP_DIR
-    
-    echo "Symfony installed successfully."
 else
-    echo "App directory contains 'src'. Skipping Symfony installation."
+    echo "App directory already contains content. Skipping installation."
+fi
+
+# Always try to install dependencies if composer.json exists but vendor is missing
+if [ -f "$APP_DIR/composer.json" ] && [ ! -d "$APP_DIR/vendor" ]; then
+    echo "vendor directory missing. Running composer install..."
+    composer install --no-interaction --optimize-autoloader
 fi
 
 # Set permissions

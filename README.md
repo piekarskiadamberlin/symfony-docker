@@ -26,10 +26,17 @@ A modern Symfony development environment powered by Docker, featuring a streamli
    ```
 
 2. **Configure Environment:**
-   Copy the template and adjust as needed:
+   Copy the template and adjust `COMPOSE_PROJECT_NAME` and `APP_PATH_HOST` for each separate application:
    ```bash
    cp .env.dist .env
    ```
+   *To run multiple apps, ensure each has a unique `COMPOSE_PROJECT_NAME`, `NGINX_PORT`, and `DB_PORT` in its `.env` file.*
+
+   **Git Integration:**
+   If you want to clone an existing Symfony project:
+   1. Set `APP_PATH_HOST` to your desired folder (e.g., `./my-app`).
+   2. Set `GIT_REPO` to your repository URL.
+   3. Start Docker. The entrypoint will automatically clone the repo and run `composer install`.
 
 3. **Build and Start:**
    ```bash
